@@ -1,0 +1,188 @@
+services:
+  # ==================== MONGODB INSTANCES (one per service) ====================
+
+  mongo-auth:
+    image: mongo:7
+    container_name: mongo-auth
+    ports: ["27017:27017"]
+    volumes: [mongo-auth-data:/data/db]
+    networks: [career-net]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      retries: 5
+
+  mongo-apps:
+    image: mongo:7
+    container_name: mongo-apps
+    ports: ["27018:27017"]
+    volumes: [mongo-apps-data:/data/db]
+    networks: [career-net]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      retries: 5
+
+  mongo-skills:
+    image: mongo:7
+    container_name: mongo-skills
+    ports: ["27019:27017"]
+    volumes: [mongo-skills-data:/data/db]
+    networks: [career-net]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      retries: 5
+
+  mongo-learning:
+    image: mongo:7
+    container_name: mongo-learning
+    ports: ["27020:27017"]
+    volumes: [mongo-learning-data:/data/db]
+    networks: [career-net]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      retries: 5
+
+  mongo-stats:
+    image: mongo:7
+    container_name: mongo-stats
+    ports: ["27021:27017"]
+    volumes: [mongo-stats-data:/data/db]
+    networks: [career-net]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      retries: 5
+
+  # ==================== MICROSERVICES ====================
+
+  auth:
+    build:
+      context: ./services
+      dockerfile: auth/Dockerfile
+    container_name: auth-service
+    environment:
+      MONGO_URL: mongodb://mongo-auth:27017/auth-db
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_change_this}
+      PORT: 4001
+    depends_on:
+      mongo-auth:
+        condition: service_healthy
+    networks: [career-net]
+    restart: unless-stopped
+
+  applications:
+    build:
+      context: ./services
+      dockerfile: applications/Dockerfile
+    container_name: applications-service
+    environment:
+      MONGO_URL: mongodb://mongo-apps:27017/applications-db
+      STATS_URL: http://stats:4005
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_change_this}
+      PORT: 4002
+    depends_on:
+      mongo-apps:
+        condition: service_healthy
+    networks: [career-net]
+    restart: unless-stopped
+
+  skills:
+    build:
+      context: ./services
+      dockerfile: skills/Dockerfile
+    container_name: skills-service
+    environment:
+      MONGO_URL: mongodb://mongo-skills:27017/skills-db
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_change_this}
+      PORT: 4003
+    depends_on:
+      mongo-skills:
+        condition: service_healthy
+    networks: [career-net]
+    restart: unless-stopped
+
+  learning:
+    build:
+      context: ./services
+      dockerfile: learning/Dockerfile
+    container_name: learning-service
+    environment:
+      MONGO_URL: mongodb://mongo-learning:27017/learning-db
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_change_this}
+      PORT: 4004
+    depends_on:
+      mongo-learning:
+        condition: service_healthy
+    networks: [career-net]
+    restart: unless-stopped
+
+  stats:
+    build:
+      context: ./services
+      dockerfile: stats/Dockerfile
+    container_name: stats-service
+    environment:
+      MONGO_URL: mongodb://mongo-stats:27017/stats-db
+      APPS_URL: http://applications:4002
+      SKILLS_URL: http://skills:4003
+      LEARNING_URL: http://learning:4004
+      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_change_this}
+      PORT: 4005
+    depends_on:
+      mongo-stats:
+        condition: service_healthy
+    networks: [career-net]
+    restart: unless-stopped
+
+  # ==================== API GATEWAY ====================
+
+  gateway:
+    build:
+      context: ./gateway
+      dockerfile: Dockerfile
+    container_name: api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - auth
+      - applications
+      - skills
+      - learning
+      - stats
+    networks: [career-net]
+    restart: unless-stopped
+
+  # ==================== FRONTEND ====================
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: career-dashboard-ui
+    environment:
+      VITE_API_URL: http://localhost:8080/api
+    ports:
+      - "3000:80"
+    depends_on:
+      - gateway
+    networks: [career-net]
+    restart: unless-stopped
+
+networks:
+  career-net:
+    driver: bridge
+
+volumes:
+  mongo-auth-data:
+  mongo-apps-data:
+  mongo-skills-data:
+  mongo-learning-data:
+  mongo-stats-data:

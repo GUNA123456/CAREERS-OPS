@@ -1,0 +1,243 @@
+{
+  "main": {
+    "id": "5a861d0924478ab4",
+    "type": "split",
+    "children": [
+      {
+        "id": "94fdcee07a6e3c51",
+        "type": "tabs",
+        "dimension": 22.144670050761423,
+        "children": [
+          {
+            "id": "219aba8e11c4d9e6",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Clippings/Module assessment.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Module assessment"
+            }
+          }
+        ]
+      },
+      {
+        "id": "c2604fcfacbd3b61",
+        "type": "tabs",
+        "dimension": 77.85532994923858,
+        "children": [
+          {
+            "id": "5dd0dd1d8b7a42bc",
+            "type": "leaf",
+            "state": {
+              "type": "graph",
+              "state": {},
+              "icon": "lucide-git-fork",
+              "title": "Graph view"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "75f8dc67c20a30cb",
+    "type": "split",
+    "children": [
+      {
+        "id": "516ae3c3e0a0bd1e",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "7a40871ef95fa754",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Files"
+            }
+          },
+          {
+            "id": "4518ab2b5491488a",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Search"
+            }
+          },
+          {
+            "id": "4f4236020fac5ae2",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {},
+              "icon": "lucide-bookmark",
+              "title": "Bookmarks"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "f36b58d15d0feff0",
+    "type": "split",
+    "children": [
+      {
+        "id": "69327d2d0c3cc227",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "3654adec08827151",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Welcome.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Backlinks for Welcome"
+            }
+          },
+          {
+            "id": "8fbfd5d8e7b69957",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Welcome.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Outgoing links from Welcome"
+            }
+          },
+          {
+            "id": "5f79eeb35a8898ce",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Tags"
+            }
+          },
+          {
+            "id": "4d2bb0fdc9f672e3",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "All properties"
+            }
+          },
+          {
+            "id": "b546543014218e3c",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Welcome.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Outline of Welcome"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Open quick switcher": false,
+      "graph:Open graph view": false,
+      "canvas:Create new canvas": false,
+      "daily-notes:Open today's daily note": false,
+      "templates:Insert template": false,
+      "command-palette:Open command palette": false,
+      "bases:Create new base": false
+    }
+  },
+  "active": "219aba8e11c4d9e6",
+  "lastOpenFiles": [
+    "~$sari Gunadeep_resume.docx",
+    "Clippings/Module assessment.md",
+    "Clippings/Describe Azure DNS.md",
+    "Clippings/Describe Azure ExpressRoute.md",
+    "Clippings/Describe Azure virtual private networks.md",
+    "Clippings/Describe Azure virtual networking.md",
+    "Clippings/Introduction - Training.md",
+    "Clippings/Describe Azure Networking Services.md",
+    "Welcome.md",
+    "Clippings",
+    "Pesari Gunadeep_resume.docx",
+    "interviews/devops-interview-guide-video.md",
+    "yt video transcripts/ 2025 DevOps, SRE, Cloud Engineer Interview Questions- Ace Your Interview with This Guide.rtf",
+    "yt video transcripts/untitled folder",
+    "yt video transcripts",
+    "untitled folder",
+    "Untitled.md",
+    "index.html",
+    "strategy/linkedin-content.md",
+    "strategy/networking-plan.md",
+    "strategy/application-strategy.md",
+    "learning/certifications.md",
+    "learning/learning-path.md",
+    "interviews/technical.md",
+    "interviews/behavioural.md",
+    "interviews/master-questions.md",
+    "projects/projects-overview.md",
+    "skills/gap-analysis.md",
+    "skills/trending-skills.md",
+    "skills/skills-checklist.md",
+    "jobs/job-boards.md",
+    "jobs/target-companies.md",
+    "jobs/job-tracker.md",
+    "strategy",
+    "learning",
+    "interviews"
+  ]
+}

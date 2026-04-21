@@ -1,0 +1,32 @@
+{
+  "name": "career-ops-dashboard-api",
+  "version": "1.0.0",
+  "description": "Career tracking dashboard backend API",
+  "main": "src/app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "nodemon src/app.js",
+    "test": "jest --coverage"
+  },
+  "keywords": ["career", "tracking", "dashboard", "devops"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "pg": "^8.13.0",
+    "redis": "^4.7.0",
+    "bcrypt": "^5.1.1",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.4.0",
+    "joi": "^17.13.0",
+    "cors": "^2.8.5",
+    "helmet": "^7.2.0",
+    "express-async-errors": "^3.1.1",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0",
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  }
+}

@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guna's UK Cloud/DevOps Job Vault</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-card: #1e293b;
+      --bg-card-hover: #334155;
+      --text: #e2e8f0;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --accent3: #34d399;
+      --accent4: #fb923c;
+      --accent5: #f472b6;
+      --border: #334155;
+      --strong: #10b981;
+      --medium: #f59e0b;
+      --gap: #ef4444;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+
+    /* NAVBAR */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      z-index: 1000;
+      padding: 0 2rem;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 0.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.5rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      transition: all 0.2s;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* HERO */
+    .hero {
+      padding: 8rem 2rem 4rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(167, 139, 250, 0.08) 100%);
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 2rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+    }
+
+    .badge-blue { border-color: var(--accent); color: var(--accent); }
+    .badge-purple { border-color: var(--accent2); color: var(--accent2); }
+    .badge-green { border-color: var(--accent3); color: var(--accent3); }
+
+    /* SECTIONS */
+    section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 4rem 2rem;
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1rem;
+    }
+
+    .section-divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border), transparent);
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    /* STATS GRID */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .stat-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+    }
+
+    .stat-number {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat-label {
+      color: var(--text-muted);
+      font-size: 0.875rem;
+      margin-top: 0.25rem;
+    }
+
+    /* CARDS */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.75rem;
+      transition: all 0.2s;
+    }
+
+    .card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 32px rgba(56, 189, 248, 0.08);
+    }
+
+    .card h3 {
+      font-size: 1.125rem;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(56, 189, 248, 0.1);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+
+    .tag-green {
+      background: rgba(52, 211, 153, 0.1);
+      color: var(--accent3);
+      border-color: rgba(52, 211, 153, 0.2);
+    }
+
+    .tag-purple {
+      background: rgba(167, 139, 250, 0.1);
+      color: var(--accent2);
+      border-color: rgba(167, 139, 250, 0.2);
+    }
+
+    .tag-orange {
+      background: rgba(251, 146, 60, 0.1);
+      color: var(--accent4);
+      border-color: rgba(251, 146, 60, 0.2);
+    }
+
+    .tag-pink {
+      background: rgba(244, 114, 182, 0.1);
+      color: var(--accent5);
+      border-color: rgba(244, 114, 182, 0.2);
+    }
+
+    /* SKILLS TABLE */
+    .skills-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .skill-category {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.5rem;
+    }
+
+    .skill-category h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .skill-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 0.9rem;
+    }
+
+    .skill-item:last-child { border-bottom: none; }
+
+    .skill-level {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    .level-strong { background: rgba(16, 185, 129, 0.15); color: var(--strong); }
+    .level-medium { background: rgba(245, 158, 11, 0.15); color: var(--medium); }
+    .level-gap { background: rgba(239, 68, 68, 0.15); color: var(--gap); }
+
+    /* PROGRESS BAR */
+    .progress-bar {
+      height: 8px;
+      background: var(--bg);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 0.5rem;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 1s ease;
+    }
+
+    /* TIMELINE */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--accent), var(--accent2), var(--accent3));
+    }
+
+    .timeline-item {
+      position: relative;
+      margin-bottom: 2rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.35rem;
+      top: 1.5rem;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--bg);
+    }
+
+    .timeline-month {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .timeline-item h3 {
+      font-size: 1.1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .timeline-item ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .timeline-item li {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      padding: 0.3rem 0;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .timeline-item li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.65rem;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--border);
+    }
+
+    /* COMPANIES */
+    .companies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .company-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: all 0.2s;
+    }
+
+    .company-card:hover {
+      border-color: var(--accent2);
+      transform: translateY(-2px);
+    }
+
+    .company-card h4 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent2);
+    }
+
+    .company-card p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .company-roles {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-top: 0.75rem;
+    }
+
+    /* INTERVIEW SECTION */
+    .accordion-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 0.75rem;
+      overflow: hidden;
+    }
+
+    .accordion-header {
+      padding: 1rem 1.25rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .accordion-header:hover {
+      background: var(--bg-card-hover);
+    }
+
+    .accordion-arrow {
+      transition: transform 0.3s;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .accordion-item.open .accordion-arrow {
+      transform: rotate(180deg);
+    }
+
+    .accordion-body {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+
+    .accordion-item.open .accordion-body {
+      max-height: 2000px;
+    }
+
+    .accordion-content {
+      padding: 0 1.25rem 1.25rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .accordion-content strong {
+      color: var(--text);
+    }
+
+    .star-label {
+      font-size: 0.8rem;
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 0.75rem;
+      display: block;
+    }
+
+    /* CERTIFICATIONS */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .cert-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cert-card.in-progress {
+      border-color: var(--accent3);
+    }
+
+    .cert-status {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      font-size: 0.7rem;
+      padding: 0.2rem 0.5rem;
+      border-radius: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .status-progress { background: rgba(52, 211, 153, 0.15); color: var(--accent3); }
+    .status-planned { background: rgba(56, 189, 248, 0.15); color: var(--accent); }
+
+    .cert-card h4 {
+      font-size: 1.05rem;
+      margin-bottom: 0.5rem;
+      padding-right: 5rem;
+    }
+
+    .cert-meta {
+      display: flex;
+      gap: 1.25rem;
+      margin-top: 0.75rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* STRATEGY */
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .strategy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+
+    .strategy-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+      color: var(--accent4);
+    }
+
+    .strategy-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .strategy-list li {
+      padding: 0.5rem 0;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.5);
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .strategy-list li:last-child { border-bottom: none; }
+
+    .day-label {
+      color: var(--accent4);
+      font-weight: 600;
+      min-width: 45px;
+    }
+
+    /* JOB BOARDS TABLE */
+    .boards-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .boards-table th {
+      background: rgba(56, 189, 248, 0.08);
+      padding: 1rem;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .boards-table td {
+      padding: 0.85rem 1rem;
+      font-size: 0.9rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .boards-table tr:last-child td { border-bottom: none; }
+
+    .boards-table td:first-child {
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* NETWORKING */
+    .network-targets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .target-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      text-align: center;
+    }
+
+    .target-number {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--accent5);
+    }
+
+    .target-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 0.25rem;
+    }
+
+    .target-period {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    /* GAP ANALYSIS */
+    .gap-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      background: var(--bg-card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-bottom: 2rem;
+    }
+
+    .gap-table th {
+      background: rgba(239, 68, 68, 0.08);
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gap);
+      font-weight: 600;
+    }
+
+    .gap-table td {
+      padding: 0.85rem 1rem;
+      font-size: 0.875rem;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .gap-table tr:last-child td { border-bottom: none; }
+    .gap-table td:first-child { color: var(--text); font-weight: 600; }
+
+    /* QUICK WINS */
+    .quick-wins {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .quick-win {
+      background: var(--bg-card);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .quick-win h4 {
+      font-size: 0.95rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .quick-win-meta {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      padding: 3rem 2rem;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* SUBSECTION HEADINGS */
+    .sub-header {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 2rem 0 1.25rem;
+      color: var(--text);
+    }
+
+    /* TABS */
+    .tabs {
+      display: flex;
+      gap: 0.25rem;
+      margin-bottom: 1.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      white-space: nowrap;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: var(--accent); }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    /* EVENTS TABLE */
+    .events-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1rem;
+    }
+
+    .event-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+    }
+
+    .event-card h4 { font-size: 0.95rem; color: var(--accent5); margin-bottom: 0.4rem; }
+    .event-card p { font-size: 0.85rem; color: var(--text-muted); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: rgba(15, 23, 42, 0.98);
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .hamburger { display: block; }
+      .hero h1 { font-size: 2rem; }
+      .hero p { font-size: 1rem; }
+      .card-grid { grid-template-columns: 1fr; }
+      .skills-container { grid-template-columns: 1fr; }
+      .companies-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+      .strategy-grid { grid-template-columns: 1fr; }
+      .boards-table { font-size: 0.8rem; }
+      .boards-table th, .boards-table td { padding: 0.6rem; }
+      section { padding: 2.5rem 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">UK Jobs Vault</a>
+    <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">&#9776;</button>
+    <ul class="nav-links">
+      <li><a href="#dashboard">Dashboard</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#learning">Learning</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#companies">Companies</a></li>
+      <li><a href="#interviews">Interviews</a></li>
+      <li><a href="#strategy">Strategy</a></li>
+      <li><a href="#boards">Job Boards</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero">
+  <h1>UK Cloud/DevOps Job Vault</h1>
+  <p>A comprehensive command centre for landing a Cloud Engineering, DevOps, or SRE role in the UK.</p>
+  <div class="hero-badges">
+    <span class="badge badge-blue">Cloud Engineer</span>
+    <span class="badge badge-purple">DevOps Engineer</span>
+    <span class="badge badge-green">SRE / Platform</span>
+  </div>
+</header>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+  <div class="section-header">
+    <h2>Dashboard</h2>
+    <p>Quick-glance status of the job search. Last updated: 9 April 2026.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Applications Sent</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Responses</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Interviews</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">0</div>
+      <div class="stat-label">Offers</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">15</div>
+      <div class="stat-label">Target Companies</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">8</div>
+      <div class="stat-label">Project Ideas</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">5</div>
+      <div class="stat-label">Certs Planned</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-number">12</div>
+      <div class="stat-label">Week Plan</div>
+    </div>
+  </div>
+
+  <h3 class="sub-header">This Week's Priorities</h3>
+  <div class="card-grid" style="grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));">
+    <div class="card" style="border-left: 3px solid var(--accent);">
+      <h3>Complete AZ-900 Certification Study</h3>
+      <p>Book exam within 2 weeks. Validates Azure experience with an industry credential.</p>
+    </div>
+    <div class="card" style="border-left: 3px solid var(--accent2);">
+      <h3>Set Up Terraform Basics</h3>
+      <p>Deploy a simple Azure resource with IaC. Top priority gap to close.</p>
+    </div>
+    <div class="card" style="border-left: 3px solid var(--accent3);">
+      <h3>Apply to 5 Graduate Roles</h3>
+      <p>Start with target companies list. Even one application breaks the inertia.</p>
+    </div>
+  </div>
+
+  <h3 class="sub-header">Skills Overview</h3>
+  <div style="display: flex; gap: 2rem; flex-wrap: wrap; margin-top: 1rem;">
+    <div style="flex: 1; min-width: 200px;">
+      <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem;">
+        <span>Strong</span><span style="color: var(--strong);">60%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 60%; background: var(--strong);"></div></div>
+    </div>
+    <div style="flex: 1; min-width: 200px;">
+      <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem;">
+        <span>Medium</span><span style="color: var(--medium);">25%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 25%; background: var(--medium);"></div></div>
+    </div>
+    <div style="flex: 1; min-width: 200px;">
+      <div style="display: flex; justify-content: space-between; font-size: 0.9rem; margin-bottom: 0.25rem;">
+        <span>Gap</span><span style="color: var(--gap);">15%</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width: 15%; background: var(--gap);"></div></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-header">
+    <h2>Skills Inventory</h2>
+    <p>Every skill a UK employer wants for Cloud/DevOps roles, with current confidence levels.</p>
+  </div>
+
+  <div class="skills-container">
+    <div class="skill-category">
+      <h3>Containers & Orchestration</h3>
+      <div class="skill-item"><span>Docker</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Kubernetes</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Helm Charts</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>Container Security</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>Service Mesh (Istio)</span><span class="skill-level level-gap">Gap</span></div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Cloud Platforms</h3>
+      <div class="skill-item"><span>Azure (AKS, CLI, Portal)</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Azure Networking</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>AWS (EC2, S3, EKS)</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>GCP (GKE, Cloud Run)</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>Multi-Cloud</span><span class="skill-level level-medium">Medium</span></div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Infrastructure as Code</h3>
+      <div class="skill-item"><span>Terraform</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>Ansible</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>CloudFormation / Bicep</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>Pulumi</span><span class="skill-level level-gap">Gap</span></div>
+    </div>
+
+    <div class="skill-category">
+      <h3>CI/CD & Automation</h3>
+      <div class="skill-item"><span>Jenkins</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>GitHub Actions</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>GitLab CI</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>Git Workflows</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>ArgoCD / GitOps</span><span class="skill-level level-gap">Gap</span></div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Monitoring & Observability</h3>
+      <div class="skill-item"><span>eBPF</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Prometheus</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>Grafana</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>ELK Stack</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>OpenTelemetry</span><span class="skill-level level-gap">Gap</span></div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Programming & Scripting</h3>
+      <div class="skill-item"><span>Python</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Java / Spring Boot</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Bash Scripting</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>Go</span><span class="skill-level level-gap">Gap</span></div>
+      <div class="skill-item"><span>JavaScript / React</span><span class="skill-level level-medium">Medium</span></div>
+    </div>
+
+    <div class="skill-category">
+      <h3>Networking & Security</h3>
+      <div class="skill-item"><span>TCP/IP, DNS, HTTPS</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>Load Balancing</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>TLS/SSL</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>IAM & RBAC</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>Network Security</span><span class="skill-level level-gap">Gap</span></div>
+    </div>
+
+    <div class="skill-category">
+      <h3>OS & Soft Skills</h3>
+      <div class="skill-item"><span>Linux Administration</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>SSH & Keys</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Technical Docs</span><span class="skill-level level-strong">Strong</span></div>
+      <div class="skill-item"><span>Agile / Scrum</span><span class="skill-level level-medium">Medium</span></div>
+      <div class="skill-item"><span>Incident Management</span><span class="skill-level level-gap">Gap</span></div>
+    </div>
+  </div>
+
+  <!-- GAP ANALYSIS -->
+  <h3 class="sub-header" style="margin-top: 3rem;">Priority Gaps to Close</h3>
+  <div style="overflow-x: auto;">
+    <table class="gap-table">
+      <thead><tr><th>Skill</th><th>Gap Size</th><th>Why It Matters</th><th>Time</th></tr></thead>
+      <tbody>
+        <tr><td>Terraform</td><td>Large</td><td>~75% of JDs require IaC</td><td>2 weeks</td></tr>
+        <tr><td>AWS Basics</td><td>Large</td><td>~65% of UK postings mention AWS</td><td>3-4 weeks</td></tr>
+        <tr><td>GitHub Actions</td><td>Medium</td><td>Default CI/CD for startups & open-source</td><td>1 weekend</td></tr>
+        <tr><td>ArgoCD / GitOps</td><td>Medium</td><td>Growing fast in K8s environments</td><td>1 weekend</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3 class="sub-header">Quick Wins (High Impact, Low Effort)</h3>
+  <div class="quick-wins">
+    <div class="quick-win">
+      <h4>Add GitHub Actions CI to all repos</h4>
+      <div class="quick-win-meta"><span>1 day</span><span style="color: var(--accent3);">High impact</span></div>
+    </div>
+    <div class="quick-win">
+      <h4>Add Prometheus + Grafana to eBPF project</h4>
+      <div class="quick-win-meta"><span>1 weekend</span><span style="color: var(--accent3);">High impact</span></div>
+    </div>
+    <div class="quick-win">
+      <h4>Write Dockerfile best-practices LinkedIn post</h4>
+      <div class="quick-win-meta"><span>2 hours</span><span style="color: var(--accent3);">Builds visibility</span></div>
+    </div>
+    <div class="quick-win">
+      <h4>Get AZ-900 Certified</h4>
+      <div class="quick-win-meta"><span>1-2 weeks</span><span style="color: var(--accent3);">Credential</span></div>
+    </div>
+    <div class="quick-win">
+      <h4>Add architecture diagrams to READMEs</h4>
+      <div class="quick-win-meta"><span>1 day</span><span style="color: var(--accent3);">Interview-ready</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-header">
+    <h2>Portfolio Projects</h2>
+    <p>8 project ideas ranked by trending score and role alignment. Recommended build order: 02 + 03 first, then 04, then 01.</p>
+  </div>
+
+  <div class="card-grid">
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag tag-orange">High Priority</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">4-6 weeks</span>
+      </div>
+      <h3>01 &mdash; AI Cascading Failure Prediction</h3>
+      <p>Predict microservice failures before they cascade. Combines AI, microservices, and reliability engineering.</p>
+      <div class="card-tags">
+        <span class="tag">Kubernetes</span><span class="tag">Python ML</span><span class="tag">Observability</span><span class="tag tag-purple">SRE</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: var(--accent3);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag tag-green">Build First</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">4-5 weeks</span>
+      </div>
+      <h3>02 &mdash; eBPF Network Observability in K8s</h3>
+      <p>Kernel-level network visibility for Kubernetes. Your MSc work gives a head start. eBPF is a rare skill at graduate level.</p>
+      <div class="card-tags">
+        <span class="tag">eBPF</span><span class="tag">Kubernetes</span><span class="tag">Linux Kernel</span><span class="tag tag-purple">Platform Eng</span>
+      </div>
+    </div>
+
+    <div class="card" style="border-color: var(--accent3);">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag tag-green">Build First</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">4-6 weeks</span>
+      </div>
+      <h3>03 &mdash; Carbon-Aware K8s Scheduler</h3>
+      <p>A custom Kubernetes scheduler plugin that factors in carbon intensity data. Unique narrative no other graduate is telling.</p>
+      <div class="card-tags">
+        <span class="tag">K8s Scheduler</span><span class="tag">Sustainability</span><span class="tag">Python/Go</span><span class="tag tag-purple">Green Tech</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag tag-orange">High Priority</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">3-4 weeks</span>
+      </div>
+      <h3>04 &mdash; AI DevSecOps Pipeline Scanner</h3>
+      <p>AI-powered security scanner in CI/CD. Fills the security gap in most graduate portfolios.</p>
+      <div class="card-tags">
+        <span class="tag">CI/CD</span><span class="tag">Security</span><span class="tag">AI/ML</span><span class="tag tag-purple">DevSecOps</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag" style="background: rgba(245, 158, 11, 0.1); color: var(--medium); border-color: rgba(245, 158, 11, 0.2);">Medium</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">3-4 weeks</span>
+      </div>
+      <h3>05 &mdash; Green DevOps Carbon Scoring</h3>
+      <p>Measure the CO2 impact of CI/CD pipelines. Pairs well with Project 03 for a "green cloud" narrative.</p>
+      <div class="card-tags">
+        <span class="tag">CI/CD</span><span class="tag">Carbon Metrics</span><span class="tag tag-purple">Sustainability</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag" style="background: rgba(245, 158, 11, 0.1); color: var(--medium); border-color: rgba(245, 158, 11, 0.2);">Medium</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">4-5 weeks</span>
+      </div>
+      <h3>06 &mdash; Carbon-Aware LLM Inference</h3>
+      <p>Compare edge vs cloud LLM deployment for carbon impact. Shows full-stack infrastructure understanding.</p>
+      <div class="card-tags">
+        <span class="tag">LLM</span><span class="tag">Edge Computing</span><span class="tag tag-purple">ML Ops</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag" style="background: rgba(245, 158, 11, 0.1); color: var(--medium); border-color: rgba(245, 158, 11, 0.2);">Medium</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">3-4 weeks</span>
+      </div>
+      <h3>07 &mdash; LLM Wiki Knowledge Management</h3>
+      <p>AI-powered personal knowledge base. Good portfolio piece for software engineering roles.</p>
+      <div class="card-tags">
+        <span class="tag">React</span><span class="tag">Python</span><span class="tag">REST APIs</span><span class="tag tag-purple">Full-Stack</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+        <span class="tag" style="background: rgba(245, 158, 11, 0.1); color: var(--medium); border-color: rgba(245, 158, 11, 0.2);">Medium</span>
+        <span style="font-size: 0.8rem; color: var(--text-muted);">5-6 weeks</span>
+      </div>
+      <h3>08 &mdash; Federated Learning Multi-Cloud</h3>
+      <p>Train ML across AWS + Azure + GCP without sharing data. Most technically ambitious project.</p>
+      <div class="card-tags">
+        <span class="tag">Multi-Cloud</span><span class="tag">Federated ML</span><span class="tag">Anomaly Detection</span><span class="tag tag-purple">ML Eng</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- LEARNING PATH -->
+<section id="learning">
+  <div class="section-header">
+    <h2>3-Month Learning Path</h2>
+    <p>Prioritised plan to maximise interview readiness in 12 weeks.</p>
+  </div>
+
+  <div class="timeline">
+    <div class="timeline-item">
+      <div class="timeline-month">Month 1 &mdash; Foundation Gaps (Weeks 1-4)</div>
+      <h3>Close the two biggest gaps that block applications</h3>
+      <ul>
+        <li><strong>Week 1-2: Terraform</strong> &mdash; HashiCorp Learn tutorials, build AKS module, practice init/plan/apply/destroy</li>
+        <li><strong>Week 2-3: AZ-900</strong> &mdash; Complete Microsoft Learn path, take 2 practice exams, book and pass</li>
+        <li><strong>Week 3-4: GitHub Actions</strong> &mdash; Add CI workflows to eBPF and microservices repos</li>
+        <li><strong>Ongoing:</strong> Apply to 3-5 roles/week, start LinkedIn posting</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-month" style="color: var(--accent2);">Month 2 &mdash; Broaden & Build (Weeks 5-8)</div>
+      <h3>AWS basics, portfolio projects, deepen observability</h3>
+      <ul>
+        <li><strong>Week 5-6: AWS Fundamentals</strong> &mdash; Free Tier account, deploy on EKS, learn IAM/S3/EC2/VPC</li>
+        <li><strong>Week 6-7: Prometheus + Grafana</strong> &mdash; Add monitoring to K8s cluster, build dashboards</li>
+        <li><strong>Week 7-8: ArgoCD / GitOps</strong> &mdash; Install ArgoCD, configure Git-to-cluster sync</li>
+        <li><strong>Ongoing:</strong> Apply 5+ roles/week, attend meetups, post 2x/week on LinkedIn</li>
+      </ul>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-month" style="color: var(--accent3);">Month 3 &mdash; Polish & Interview Prep (Weeks 9-12)</div>
+      <h3>Interview readiness, portfolio polish, advanced skills</h3>
+      <ul>
+        <li><strong>Week 9-10: Interview Prep</strong> &mdash; Practice 10 behavioural + 30 technical questions aloud, 3 mock system designs</li>
+        <li><strong>Week 10-11: Portfolio Polish</strong> &mdash; Professional READMEs with diagrams, working CI pipelines, GitHub profile</li>
+        <li><strong>Week 11-12: Advanced Skill</strong> &mdash; Pick one: Go basics, Ansible, or AZ-104 study</li>
+        <li><strong>Ongoing:</strong> Apply 8+ roles/week, follow up on applications, peak hiring season</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-header">
+    <h2>Certifications</h2>
+    <p>Industry credentials that strengthen your CV for UK Cloud/DevOps roles.</p>
+  </div>
+
+  <div class="cert-grid">
+    <div class="cert-card in-progress">
+      <span class="cert-status status-progress">In Progress</span>
+      <h4>AZ-900: Azure Fundamentals</h4>
+      <p style="color: var(--text-muted); font-size: 0.875rem;">Validates Azure experience. Many UK enterprise employers require or prefer Azure certs.</p>
+      <div class="cert-meta">
+        <span>10-15 hrs</span>
+        <span>&pound;69</span>
+        <span>Target: 2 weeks</span>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <span class="cert-status status-planned">Month 2</span>
+      <h4>AWS Cloud Practitioner</h4>
+      <p style="color: var(--text-muted); font-size: 0.875rem;">AWS is the most referenced cloud in UK job postings (~65%). Gets past recruiter keyword filters.</p>
+      <div class="cert-meta">
+        <span>15-20 hrs</span>
+        <span>~&pound;80</span>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <span class="cert-status status-planned">Month 3</span>
+      <h4>AZ-104: Azure Administrator</h4>
+      <p style="color: var(--text-muted); font-size: 0.875rem;">Proves you can manage Azure infrastructure in production. Covers VMs, networking, storage, identity.</p>
+      <div class="cert-meta">
+        <span>40-50 hrs</span>
+        <span>&pound;165</span>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <span class="cert-status status-planned">Month 3-4</span>
+      <h4>CKA: Certified Kubernetes Administrator</h4>
+      <p style="color: var(--text-muted); font-size: 0.875rem;">Gold standard for Kubernetes. Performance-based exam with real tasks in a live cluster.</p>
+      <div class="cert-meta">
+        <span>40-60 hrs</span>
+        <span>~&pound;315</span>
+      </div>
+    </div>
+
+    <div class="cert-card">
+      <span class="cert-status status-planned">Month 2</span>
+      <h4>Terraform Associate</h4>
+      <p style="color: var(--text-muted); font-size: 0.875rem;">Validates IaC skills. Terraform appears in ~75% of UK DevOps job descriptions.</p>
+      <div class="cert-meta">
+        <span>20-30 hrs</span>
+        <span>~&pound;56</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TARGET COMPANIES -->
+<section id="companies">
+  <div class="section-header">
+    <h2>Target Companies</h2>
+    <p>15 UK companies aligned with a Cloud/DevOps background.</p>
+  </div>
+
+  <div class="companies-grid">
+    <div class="company-card">
+      <h4>Cloudflare</h4>
+      <p>Edge computing, K8s at scale, developer-friendly culture. eBPF project directly aligns with their network work.</p>
+      <div class="company-roles">
+        <span class="tag">Systems Engineer</span><span class="tag">SWE (Cloud)</span><span class="tag">Network Eng</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>AWS</h4>
+      <p>Largest cloud provider, massive scale. K8s and microservices experience directly relevant.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Support</span><span class="tag">DevOps Consultant</span><span class="tag">Solutions Architect</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Microsoft (Azure)</h4>
+      <p>Primary cloud platform during MSc. AKS, Azure CLI, AZ-900 in progress give a head start.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Architect</span><span class="tag">SWE</span><span class="tag">Azure Support</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Google Cloud</h4>
+      <p>GKE, Anthos, Kubernetes (which Google created). K8s expertise translates directly.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Engineer</span><span class="tag">SRE</span><span class="tag">SWE</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Cisco</h4>
+      <p>Networking + cloud convergence. eBPF network observability maps to their monitoring products.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud DevOps</span><span class="tag">SWE</span><span class="tag">Network Automation</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>IBM (UK)</h4>
+      <p>Hybrid cloud, Red Hat OpenShift (K8s). Strong graduate scheme with structured training.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Engineer</span><span class="tag">DevOps</span><span class="tag">Platform Eng</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>HSBC Technology</h4>
+      <p>One of the largest banks investing in cloud migration. Strong security awareness needed.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Platform</span><span class="tag">DevOps</span><span class="tag">Grad Programme</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Barclays Technology</h4>
+      <p>Massive K8s adoption for banking. Container orchestration and CI/CD skills align.</p>
+      <div class="company-roles">
+        <span class="tag">DevOps</span><span class="tag">Cloud Eng</span><span class="tag">Grad Analyst</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Revolut</h4>
+      <p>Cloud-native fintech, moves fast, K8s-heavy. Values hands-on engineers who ship.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Infra</span><span class="tag">DevOps</span><span class="tag">Backend</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Monzo</h4>
+      <p>Cloud-native bank on microservices and K8s (AWS). Strong engineering culture.</p>
+      <div class="company-roles">
+        <span class="tag">Platform Eng</span><span class="tag">Backend</span><span class="tag">Infra Eng</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Sky</h4>
+      <p>Large-scale streaming infrastructure, heavy cloud adoption. Nottingham/Leeds presence.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud DevOps</span><span class="tag">Platform Eng</span><span class="tag">SWE</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Kainos</h4>
+      <p>UK digital services consultancy, strong cloud practice (AWS partner). Good graduate programme.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Eng</span><span class="tag">DevOps</span><span class="tag">SWE (Grad)</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Capgemini UK</h4>
+      <p>Large consultancy with dedicated cloud practice. Graduate scheme with broad exposure.</p>
+      <div class="company-roles">
+        <span class="tag">Cloud Infra</span><span class="tag">DevOps</span><span class="tag">Grad Consultant</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Arm (Cambridge)</h4>
+      <p>Edge computing and IoT cloud. Carbon-aware scheduling projects intersect with sustainability focus.</p>
+      <div class="company-roles">
+        <span class="tag">DevOps</span><span class="tag">Cloud Infra</span><span class="tag">SWE</span>
+      </div>
+    </div>
+
+    <div class="company-card">
+      <h4>Octopus Energy</h4>
+      <p>Tech-first energy company, Python-heavy. Carbon-aware project is a direct conversation starter.</p>
+      <div class="company-roles">
+        <span class="tag">Platform Eng</span><span class="tag">DevOps</span><span class="tag">Backend (Python)</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- INTERVIEWS -->
+<section id="interviews">
+  <div class="section-header">
+    <h2>Interview Prep</h2>
+    <p>10 behavioural + 30 technical questions with model answers. Practice each aloud in under 2 minutes.</p>
+  </div>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('behavioural')">Behavioural (10)</button>
+    <button class="tab-btn" onclick="switchTab('technical-cloud')">Cloud Fundamentals (8)</button>
+    <button class="tab-btn" onclick="switchTab('technical-k8s')">Kubernetes & Docker (8)</button>
+    <button class="tab-btn" onclick="switchTab('technical-cicd')">CI/CD (5)</button>
+    <button class="tab-btn" onclick="switchTab('technical-other')">Networking, Code & Design (9)</button>
+  </div>
+
+  <!-- BEHAVIOURAL -->
+  <div id="tab-behavioural" class="tab-content active">
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>1. Tell me about a time you solved a complex technical problem.</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        <span class="star-label">Situation</span> Building an eBPF-based network observability tool for K8s. eBPF probes were causing kernel panics on certain node configs.
+        <span class="star-label">Task</span> Identify why specific kernel versions were incompatible and find a cross-node solution.
+        <span class="star-label">Action</span> Systematically tested across kernel versions, read kernel source code, discovered certain BPF helper functions were unavailable on older kernels. Implemented a feature-detection layer with graceful degradation.
+        <span class="star-label">Result</span> Tool became stable across all kernel versions. Approach was incorporated into project architecture and documented for future students.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>2. Describe a time you worked effectively in a team.</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        <span class="star-label">Situation</span> MSc microservices failure prediction project, team of four.
+        <span class="star-label">Task</span> Responsible for K8s deployment and monitoring; needed tight integration with ML and fault injection modules.
+        <span class="star-label">Action</span> Set up shared Gitea repo with branch protection, Jenkins integration tests, weekly syncs. Redesigned metrics pipeline when the ML team needed different data.
+        <span class="star-label">Result</span> Delivered on time with all components integrated. Professor highlighted CI/CD workflow as an example.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>3. Tell me about a time you had to learn something quickly.</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        <span class="star-label">Situation</span> Carbon-aware K8s scheduling project required understanding the scheduler framework at source code level.
+        <span class="star-label">Task</span> Three weeks to understand and implement a custom scheduler plugin.
+        <span class="star-label">Action</span> Read K8s scheduler source, studied existing plugins, built minimal version first, then iterated.
+        <span class="star-label">Result</span> Custom scheduler plugin worked within deadline. Became centrepiece of project demo; write-up helped two other students.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>4. Describe a situation where something went wrong.</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        <span class="star-label">Situation</span> During a Jenkins pipeline migration, accidentally pushed a config change that broke the team's shared build.
+        <span class="star-label">Task</span> Team couldn't push or test code with a submission deadline approaching.
+        <span class="star-label">Action</span> Immediately communicated, reverted via Git, applied migration in a feature branch. Added a pipeline validation step.
+        <span class="star-label">Result</span> Environment restored within 30 minutes. Validation step prevented similar issues thereafter.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>5. How do you prioritise with multiple deadlines?</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        <span class="star-label">Situation</span> Final MSc semester: three project deliverables due within two weeks, plus AZ-900 study.
+        <span class="star-label">Action</span> Created priority matrix by urgency and grade weighting. Daily tasks, morning focus blocks for highest priority, time-boxing. Deferred AZ-900 to post-deadline.
+        <span class="star-label">Result</span> All three submitted on time, two received distinction-level marks. No all-nighters needed.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>6. Tell me about a time you disagreed with a team member.</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        <span class="star-label">Situation</span> Teammate wanted Docker Compose for deployment; advocated for Kubernetes.
+        <span class="star-label">Action</span> Proposed evaluating both against project criteria. Created comparison document covering complexity, scalability, fault isolation, learning value.
+        <span class="star-label">Result</span> Team adopted K8s. The teammate later said it was one of the most valuable parts of the project.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>7. What motivates you to work in Cloud/DevOps?</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        Came from software dev, initially saw infrastructure as "the boring part." During MSc, saw how container orchestration, CI/CD, and observability make software more reliable. Chose cloud-focused electives, built eBPF tools, explored sustainability in cloud. Now pursuing Cloud/DevOps as a career combining technical interest with sustainability values.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>8. Describe a project you're most proud of.</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        eBPF network observability project for Kubernetes. Built custom eBPF programs attached to kernel network hooks, collected packet-level metrics, correlated with K8s pod metadata, and visualised results. Had to learn kernel-level programming, BPF bytecode verification, and K8s internals. The tool provided visibility typically requiring a commercial product. Supervisor recommended it as a reference project.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>9. How do you stay current with technology?</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        Follow specific sources: CNCF blog for K8s ecosystem, Hacker News for broader trends, engineers on LinkedIn (Kelsey Hightower, Liz Rice for eBPF). Friday afternoons: read one technical blog post in depth, try something new in a sandbox. This habit led to eBPF before it became mainstream, and to carbon-aware computing before most graduates had heard of it.
+      </div></div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-header" onclick="toggleAccordion(this)">
+        <span>10. Where do you see yourself in 3-5 years?</span>
+        <span class="accordion-arrow">&#9660;</span>
+      </div>
+      <div class="accordion-body"><div class="accordion-content">
+        <strong>Years 1-2:</strong> Go deep on production ops: on-call, incident response, pipelines at scale. <strong>Year 3:</strong> Be the person junior engineers come to for K8s or CI/CD guidance. <strong>Year 5:</strong> Architecting cloud platforms or leading a small infrastructure team. Project work shows systems-level thinking already applied to real problems.
+      </div></div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL - CLOUD -->
+  <div id="tab-technical-cloud" class="tab-content">
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>1. IaaS vs PaaS vs SaaS?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">IaaS gives VMs/networking, you manage from OS up (Azure VMs, EC2). PaaS provides a platform for deploying code (App Service, Heroku). SaaS is a finished product (Gmail, Slack). Used IaaS for K8s nodes and PaaS for quick API hosting during MSc.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>2. What is a VPC and why does it matter?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">An isolated virtual network with your own IP ranges, subnets, routes, and gateways. Provides network-level isolation for security. Configured Azure VNets with subnet separation between AKS node pool and service endpoints.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>3. Shared Responsibility Model?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Provider secures infrastructure (data centres, hypervisors, network). Customer secures workloads (OS patches, IAM, data encryption). The split shifts with IaaS vs PaaS vs SaaS. Many breaches happen in the customer's half.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>4. Auto-scaling?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Automatically adjusts running instances based on demand metrics. In K8s: HPA scales pods based on metrics, Cluster Autoscaler adds/removes nodes. Configured HPA in microservices projects.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>5. How does a load balancer work?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Distributes traffic across backends. Layer 4 (TCP: IP/port) or Layer 7 (HTTP: URL/headers/cookies). In K8s, Services are internal LBs, Ingress handles external L7. Used Nginx Ingress Controller in AKS deployments.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>6. What is Infrastructure as Code?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Defining infrastructure as version-controlled code files. Makes infra reproducible, auditable, and automatable. Terraform is the most common tool. Top learning priority as it appears in nearly every UK DevOps JD.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>7. Benefits of multi-cloud?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Avoid vendor lock-in, leverage best-of-breed services, improve resilience, meet compliance requirements. Trade-off is complexity. MSc focused on Azure; federated learning project concept involves multi-cloud deployment.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>8. Block vs object vs file storage?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Block (EBS/Managed Disks): raw volumes for VMs. Object (S3/Blob): unstructured data with metadata, scalable. File (EFS/Azure Files): shared filesystem via NFS/SMB. Use block for K8s persistent volumes, object for build artifacts.</div></div></div>
+  </div>
+
+  <!-- TECHNICAL - K8S -->
+  <div id="tab-technical-k8s" class="tab-content">
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>9. Docker image vs container?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Image is a read-only template; container is a running instance with a writable layer. Build images with multi-stage Dockerfiles for minimal production images, tag with Git commit hashes.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>10. Kubernetes architecture?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Control plane: API server, etcd, scheduler, controller managers. Worker nodes: kubelet, kube-proxy, container runtime (containerd). All communication goes through the API server. Worked directly with this in AKS deployments.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>11. What is a Pod?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">One or more containers sharing network namespace, storage volumes, and lifecycle. Smallest schedulable unit. Most pods have one main container plus optional sidecars. Used DaemonSet to deploy eBPF probe pods on every node.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>12. Kubernetes Services?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Stable network endpoint (ClusterIP, NodePort, LoadBalancer) for pods selected by label. Abstracts away ephemeral pod IPs. Use ClusterIP for inter-service comms, Ingress for external access.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>13. What is a DaemonSet?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Ensures a pod runs on every node. Use cases: log collectors, monitoring agents, network plugins. Used DaemonSet for eBPF observability probe on every node for cluster-wide traffic capture.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>14. Handling Kubernetes secrets?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Secrets store sensitive data as base64 (encoding, not encryption). Enable encryption at rest in etcd, use RBAC. Better: integrate with external secrets manager (Azure Key Vault, AWS Secrets Manager) via CSI driver.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>15. Deployment vs StatefulSet?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Deployments: stateless, pods are interchangeable. StatefulSets: stable hostnames, persistent storage, ordered operations. Use StatefulSets for databases/message queues. Use Deployments for microservices.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>16. Troubleshooting a pod that won't start?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">(1) <code>kubectl describe pod</code> for Events. (2) <code>kubectl logs --previous</code> for crash logs. (3) <code>kubectl top nodes</code> for resource limits. (4) CrashLoopBackOff: check logs, run image locally. (5) ImagePullBackOff: verify name/tag/creds. Resolves 90% of issues.</div></div></div>
+  </div>
+
+  <!-- TECHNICAL - CICD -->
+  <div id="tab-technical-cicd" class="tab-content">
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>17. CI vs CD vs Deployment?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">CI: every change triggers automated build and test. Continuous Delivery: always deployable but requires manual approval. Continuous Deployment: every passing change goes straight to production. Jenkins pipelines implemented CI/CD with manual approval before prod.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>18. Describe a CI/CD pipeline you've built.</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Jenkins pipeline: (1) Code checkout from Gitea, (2) JUnit tests for Spring Boot, (3) Multi-stage Docker build, (4) Image push to registry, (5) kubectl apply to K8s, (6) Smoke tests. Ran on every push to main, Jenkinsfile version-controlled.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>19. What is GitOps?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Git as single source of truth. ArgoCD watches a repo and auto-syncs K8s cluster to match declared state. Detects drift and corrects it. Benefits: auditability, rollback via Git revert, consistency. On learning path.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>20. Database migrations in CI/CD?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Versioned migrations (Flyway/Liquibase), backward-compatible, run before app deployment. Never run destructive migrations in the same release as code changes. Two-phase approach for zero-downtime.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>21. Canary deployments?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Route small % (e.g. 5%) of traffic to new version. Monitor error rates and latency. If healthy, gradually increase traffic. If broken, route all back to old version. In K8s: weighted Services or Nginx Ingress with traffic splitting.</div></div></div>
+  </div>
+
+  <!-- TECHNICAL - OTHER -->
+  <div id="tab-technical-other" class="tab-content">
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>22. What happens when you type a URL?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">DNS resolution (cache, OS resolver, recursive DNS), TCP 3-way handshake, TLS handshake, HTTP GET, server processes, HTTP response, browser renders. Issues can occur at any layer.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>23. DNS and cloud infrastructure?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">DNS translates domains to IPs. Critical for service discovery, load balancing (weighted records), failover (health checks), multi-region. In K8s, CoreDNS provides internal DNS. Misconfigured DNS is a top outage cause.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>24. TCP vs UDP?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">TCP: connection-oriented, guaranteed delivery, ordering. UDP: connectionless, no guarantee, lower latency. TCP for HTTP/SSH. UDP for DNS, streaming, gaming. MQTT uses TCP underneath.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>25. Python list vs tuple?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Lists: mutable, square brackets. Tuples: immutable, parentheses, faster and less memory. Tuples for config constants, lists for data that changes during processing.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>26. Dependency injection in Spring Boot?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Framework provides dependencies instead of classes creating their own. Use @Service/@Component and constructor injection. Makes code testable, loosely coupled. Used constructor injection throughout microservices.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>27. REST API error handling?</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Correct HTTP status codes (400/500), consistent error response bodies, global exception handlers (@ControllerAdvice in Spring), log with context, never expose internals to client.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>28. Design: URL shortener</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">API service + hash/base62 encoding + Redis (speed) + PostgreSQL (durability) + redirect service (301/302). At scale: caching, load balancer, read replicas. On K8s with HPA, Azure Cache for Redis, CDN for popular URLs.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>29. Design: monitoring system for microservices</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Three pillars: Metrics (Prometheus + Grafana), Logs (ELK via Fluentd), Traces (OpenTelemetry + Jaeger). Plus alerting (Alertmanager) and eBPF for kernel-level network observability. Deploy on K8s with Helm + DaemonSet.</div></div></div>
+    <div class="accordion-item"><div class="accordion-header" onclick="toggleAccordion(this)"><span>30. Design: CI/CD for 20 developers</span><span class="accordion-arrow">&#9660;</span></div><div class="accordion-body"><div class="accordion-content">Git with branch protection + CODEOWNERS. CI on every PR: lint, tests, security scan, Docker build. CD: merge to main triggers staging, then canary to prod. GitOps with ArgoCD. Key: keep CI under 10 minutes, parallelize tests.</div></div></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- STRATEGY -->
+<section id="strategy">
+  <div class="section-header">
+    <h2>Strategy & Networking</h2>
+    <p>Application playbook, LinkedIn networking plan, and UK hiring calendar.</p>
+  </div>
+
+  <div class="strategy-grid">
+    <div class="strategy-card">
+      <h3>Weekly Application Timeline</h3>
+      <ul class="strategy-list">
+        <li><span class="day-label">Mon</span> Review new postings, save 5-8 roles</li>
+        <li><span class="day-label">Tue</span> Research top 3 roles in depth</li>
+        <li><span class="day-label">Wed</span> Tailor CV, apply to 2-3 roles</li>
+        <li><span class="day-label">Thu</span> Apply to 2-3 more, follow up on old apps</li>
+        <li><span class="day-label">Fri</span> LinkedIn: 2-3 connections, 1 post</li>
+        <li><span class="day-label">W/E</span> Learning, projects, virtual meetups</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3>UK Hiring Calendar</h3>
+      <ul class="strategy-list">
+        <li><span class="day-label" style="min-width: 65px;">Sep-Nov</span> Graduate schemes open (rolling admission)</li>
+        <li><span class="day-label" style="min-width: 65px;">Jan-Mar</span> Second wave hiring, spring fairs</li>
+        <li><span class="day-label" style="min-width: 65px;">Apr-Jun</span> General hiring, startups year-round</li>
+        <li><span class="day-label" style="min-width: 65px;">Jul-Aug</span> Slower period, focus on learning</li>
+      </ul>
+      <p style="margin-top: 0.75rem; font-size: 0.85rem; color: var(--accent3);">You're in April &mdash; great time for startups and direct applications.</p>
+    </div>
+
+    <div class="strategy-card">
+      <h3>CV Tailoring Rules</h3>
+      <ul class="strategy-list">
+        <li>Read the JD three times, highlight required skills</li>
+        <li>Reorder skills to match job's top requirements first</li>
+        <li>Pick projects that demonstrate what the job asks for</li>
+        <li>Mirror their language (don't abbreviate if they don't)</li>
+        <li>Keep to 2 pages max (1 page ideal for grad roles)</li>
+        <li>Always include GitHub link</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3>Cover Letter Structure</h3>
+      <ul class="strategy-list">
+        <li><strong>P1 &mdash; Hook:</strong> Name the role, why this company excites you</li>
+        <li><strong>P2 &mdash; Evidence:</strong> Most relevant project with concrete details</li>
+        <li><strong>P3 &mdash; Fit:</strong> Why you + company are a mutual fit</li>
+        <li><strong>P4 &mdash; Close:</strong> Enthusiasm, GitHub link, availability</li>
+      </ul>
+      <p style="margin-top: 0.5rem; font-size: 0.8rem; color: var(--text-muted);">Keep under 300 words total.</p>
+    </div>
+
+    <div class="strategy-card">
+      <h3>LinkedIn Posting Strategy</h3>
+      <ul class="strategy-list">
+        <li><span class="day-label">Wk 1,3</span> Project update with screenshot or diagram</li>
+        <li><span class="day-label">Wk 2,4</span> Learning share &mdash; something interesting you learned</li>
+        <li><span class="day-label">Monthly</span> Milestone &mdash; cert passed, project completed</li>
+        <li>Post between 7-9 AM UK time (Tue-Thu best reach)</li>
+        <li>End with a question to encourage comments</li>
+        <li>Reply to every comment within 24 hours</li>
+      </ul>
+    </div>
+
+    <div class="strategy-card">
+      <h3>Networking Approach</h3>
+      <ul class="strategy-list">
+        <li><strong>Priority 1:</strong> Engineers at target companies</li>
+        <li><strong>Priority 2:</strong> Recruiters at target companies</li>
+        <li><strong>Priority 3:</strong> NTU alumni in tech</li>
+        <li><strong>Priority 4:</strong> Community leaders and content creators</li>
+        <li>Never lead with "I'm looking for a job"</li>
+        <li>Reference something specific they've posted</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 class="sub-header">Monthly Networking Targets</h3>
+  <div class="network-targets">
+    <div class="target-card">
+      <div class="target-number">12-15</div>
+      <div class="target-label">New Connections</div>
+      <div class="target-period">per month</div>
+    </div>
+    <div class="target-card">
+      <div class="target-number">4-6</div>
+      <div class="target-label">LinkedIn Posts</div>
+      <div class="target-period">per month</div>
+    </div>
+    <div class="target-card">
+      <div class="target-number">10+</div>
+      <div class="target-label">Comments on Posts</div>
+      <div class="target-period">per month</div>
+    </div>
+    <div class="target-card">
+      <div class="target-number">2-3</div>
+      <div class="target-label">Coffee Chats</div>
+      <div class="target-period">per month</div>
+    </div>
+    <div class="target-card">
+      <div class="target-number">1-2</div>
+      <div class="target-label">Events Attended</div>
+      <div class="target-period">per month</div>
+    </div>
+  </div>
+
+  <h3 class="sub-header">UK Events & Meetups</h3>
+  <div class="events-grid">
+    <div class="event-card"><h4>DevOps Nottingham</h4><p>In-person, monthly &mdash; local community, face-to-face connections</p></div>
+    <div class="event-card"><h4>Cloud Native London</h4><p>In-person + virtual, monthly &mdash; CNCF-focused, K8s talks</p></div>
+    <div class="event-card"><h4>DevOps Exchange London</h4><p>In-person, monthly &mdash; networking-heavy format</p></div>
+    <div class="event-card"><h4>KubeCon Europe</h4><p>Annual (Mar/Apr) &mdash; industry-leading K8s conference</p></div>
+    <div class="event-card"><h4>AWS Community Day UK</h4><p>Annual &mdash; networking with AWS engineers</p></div>
+    <div class="event-card"><h4>Azure UK User Group</h4><p>Monthly &mdash; relevant to AZ-900/104 journey</p></div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- JOB BOARDS -->
+<section id="boards">
+  <div class="section-header">
+    <h2>Job Boards</h2>
+    <p>Curated list of UK job boards for Cloud/DevOps roles with recommended check frequency.</p>
+  </div>
+
+  <div style="overflow-x: auto;">
+    <table class="boards-table">
+      <thead>
+        <tr><th>Board</th><th>Best For</th><th>Frequency</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>LinkedIn Jobs</td><td>Widest reach, direct recruiter contact</td><td>Daily</td></tr>
+        <tr><td>Indeed UK</td><td>High volume, good for graduate roles</td><td>2-3x/week</td></tr>
+        <tr><td>CWJobs</td><td>UK's largest IT-specific board</td><td>2-3x/week</td></tr>
+        <tr><td>Otta</td><td>Curated tech startup roles, UK-focused</td><td>2-3x/week</td></tr>
+        <tr><td>Reed</td><td>Contract and permanent UK roles</td><td>2-3x/week</td></tr>
+        <tr><td>Glassdoor UK</td><td>Listings + salary data + reviews</td><td>Weekly</td></tr>
+        <tr><td>Totaljobs</td><td>Good filtering by experience level</td><td>Weekly</td></tr>
+        <tr><td>Stack Overflow</td><td>Developer-focused, remote-friendly</td><td>Weekly</td></tr>
+        <tr><td>Hired</td><td>Reverse marketplace, companies approach you</td><td>Weekly</td></tr>
+        <tr><td>Hackajob</td><td>Skills-based matching, tech challenges</td><td>Respond to matches</td></tr>
+        <tr><td>GradCracker</td><td>STEM graduate schemes (Sep-Jan)</td><td>Weekly in season</td></tr>
+        <tr><td>Bright Network</td><td>Graduate programmes at top UK employers</td><td>Weekly in season</td></tr>
+        <tr><td>Welcome to the Jungle</td><td>Tech startups with culture pages</td><td>Weekly</td></tr>
+        <tr><td>Company Careers Pages</td><td>Less competition than aggregators</td><td>Weekly (top 5)</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<footer>
+  <p>UK Cloud/DevOps Job Vault &mdash; Built from an Obsidian knowledge base &mdash; Last updated April 2026</p>
+</footer>
+
+<script>
+  // Accordion toggle
+  function toggleAccordion(header) {
+    const item = header.parentElement;
+    item.classList.toggle('open');
+  }
+
+  // Tab switching
+  function switchTab(tabId) {
+    document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+    document.getElementById('tab-' + tabId).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // Navbar active state on scroll
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+      const sectionTop = section.offsetTop - 100;
+      if (scrollY >= sectionTop) {
+        current = section.getAttribute('id');
+      }
+    });
+    navLinks.forEach(link => {
+      link.classList.remove('active');
+      if (link.getAttribute('href') === '#' + current) {
+        link.classList.add('active');
+      }
+    });
+  });
+
+  // Close mobile menu on link click
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      document.querySelector('.nav-links').classList.remove('open');
+    });
+  });
+</script>
+
+</body>
+</html>
